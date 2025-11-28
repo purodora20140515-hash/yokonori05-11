@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第5期Z式プロドラ横乗りインストラクター養成講座 11月振り返りテスト</title>
+    
+    <style>
+        /* ------------------------------------- */
+        /* 1. 通常表示のCSS */
+        /* ------------------------------------- */
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #fcebeb 0%, #ebf7fc 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #e84a5f;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #fcc0c0;
+            font-size: 1.8em;
+            line-height: 1.3;
+        }
+        
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #ffffff;
+            border: 2px solid #a8dadc;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        strong { color: #377ba8; }
+        input[type="text"] {
+            padding: 8px; border: 1px solid #ccc; border-radius: 5px;
+            width: 90%; max-width: 250px; box-sizing: border-box;
+        }
+        
+        /* 選択肢グループのスタイル */
+        .option-group { margin-top: 10px; }
+        .option-group input[type="radio"] { display: none; }
+        .option-group label {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            transition: background-color 0.2s;
+        }
+        .option-group label:hover {
+            background-color: #e6f7ff;
+            border-color: #a8dadc;
+        }
+        .option-group input[type="radio"]:checked + label {
+            background-color: #d8f0f0;
+            border-color: #377ba8;
+            color: #333;
+            font-weight: bold;
+        }
+
+        button {
+            display: block; width: 100%; max-width: 300px; margin: 20px auto;
+            padding: 12px 20px; border: none; border-radius: 25px;
+            cursor: pointer; font-size: 1.1em; font-weight: bold;
+        }
+
+        #checkAnswerButton { background-color: #ff9f1c; color: white; box-shadow: 0 4px #e08e00; }
+        #printButton { background-color: #27ae60; color: white; box-shadow: 0 4px #219d52; max-width: 250px; margin: 10px auto 20px auto; }
+
+        .result { text-align: center; margin-top: 30px; padding: 20px; background-color: #f7a0a0; color: #fff; font-weight: bold; border-radius: 10px; display: none; }
+        .result p { font-size: 1.4em; margin: 0; }
+        
+        [id^="feedback"] span[style*="green"] { color: #2ecc71 !important; font-weight: bold; }
+        [id^="feedback"] span[style*="red"] { color: #e74c3c !important; font-weight: bold; }
+
+        /* ------------------------------------- */
+        /* 2. 印刷用スタイル (行間ゆったり版) */
+        /* ------------------------------------- */
+
+        @page {
+            size: A4;
+            margin: 1.0cm; /* 余白を広げ、ゆとりを持たせる */
+            @top-left { content: none; }
+            @top-right { content: none; }
+            @bottom-left { content: none; }
+            @bottom-right { content: none; }
+        }
+        
+        @media print {
+            * {
+                box-sizing: border-box !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                margin: 0 !important; 
+                padding: 0 !important; 
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                font-size: 11pt; /* 文字サイズを標準に戻す */
+                width: 100%;
+                line-height: 1.5; /* 行間を広げる */
+            }
+            
+            .container {
+                max-width: 100% !important; 
+                overflow: hidden !important; 
+                box-shadow: none !important;
+                background: none !important;
+            }
+
+            button, #checkAnswerButton, .result { display: none !important; }
+
+            h1 {
+                font-size: 15pt !important; /* 大きくする */
+                line-height: 1.3 !important;
+                padding: 10pt 0 8pt 0 !important; /* 余白を増やす */
+                border-bottom: 2px solid #333 !important;
+                color: #000 !important;
+            }
+
+            .question-block {
+                margin-bottom: 15pt !important; /* 問題ブロック間の余白を大きく */
+                padding: 8pt !important; /* 問題ブロック内の余白を大きく */
+                border: 1px solid #ccc !important;
+                background-color: #fff !important;
+            }
+            
+            .question-block p {
+                font-size: 11pt !important;
+                margin: 0 0 10pt 0 !important; /* 問題文と入力欄の間に十分な余白 */
+                line-height: 1.6 !important;
+            }
+            
+            /* 記述式入力欄のスタイル */
+            input[type="text"] {
+                border: none !important;
+                border-bottom: 1px solid #333 !important;
+                width: 250px !important; 
+                padding: 0 !important;
+                line-height: 1.5;
+            }
+            
+            /* 選択肢のスタイル（印刷時） */
+            .option-group label {
+                padding: 5pt 8pt !important;
+                font-size: 10pt !important;
+                border: 1px solid #ccc !important;
+                background-color: #fff !important;
+            }
+            
+            #printResult {
+                display: block !important;
+                text-align: left;
+                margin-top: 20pt !important; 
+                border-top: 1px solid #333;
+                padding-top: 15pt; 
+            }
+            #printResult p {
+                font-size: 11pt !important;
+                color: #333 !important;
+                margin: 0 0 5pt 0 !important;
+                line-height: 1.3;
+            }
+            #printResult p:nth-child(2) {
+                font-size: 13pt !important;
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>第5期Z式プロドラ横乗りインストラクター養成講座<br>11月振り返りテスト</h1>
+
+        <form id="quizForm">
+            </form>
+
+        <button onclick="checkAnswers()" id="checkAnswerButton">解答の確認</button>
+
+        <div id="results" class="result"></div>
+        <div id="printResult" style="display: none;"></div>
+        
+        <button id="printButton" onclick="window.print()" style="display: none;">この結果を印刷 (PDF)</button>
+    </div>
+
+    <script>
+        // 全11問の問題と解答を定義します
+        const questions = [
+            { 
+                id: 1, 
+                text: "【安全確認と運転技術の基礎】次の（　　　　　）に入る言葉を記入してください。<br>安全確認とは、危険なところが無いか目で見て判断すること、交通事故を起こさないための根拠・担保することであり、（　　　　　）することで危険を早く察知できる", 
+                type: 'text', 
+                answer: "予測" 
+            },
+            { 
+                id: 2, 
+                text: "【安全確認と運転技術の基礎】次の（　　　　　）に入る言葉を記入してください。※同じ言葉が入ります。<br>あらかじめその前からできる限りの道路の（　　　　　）に寄り、かつ、できる限り道路の（　　　　　）に沿って徐行しなければならない", 
+                type: 'text', 
+                answer: "左側端" 
+            },
+            { 
+                id: 3, 
+                text: "【安全確認と運転技術の基礎】次の（　　　　　）に入る言葉を記入してください。<br>右折の際は、あらかじめその前からできる限りの道路の中央に寄り、交差点の中心の直ぐ（　　　　　）を徐行しながら通行する。", 
+                type: 'text', 
+                answer: "内側" 
+            },
+            { 
+                id: 4, 
+                text: "【新人教育】次の（　　　　　）に入る言葉を記入してください。※同じ言葉が入ります。<br>（　　　　　）の実施を怠ると、いつまでも「独り立ち」出来ないドライバーを作ってしまうので、期限を決めて、（　　　　　）の計画が必須である。", 
+                type: 'text', 
+                answer: "進捗チェック" 
+            },
+            { 
+                id: 5, 
+                text: "【指導者の心構えと役割】指導をする際は、相手と1対1のコミュニケーションをとり、（　　　　　）をそろえる必要がある。", 
+                type: 'text', 
+                answer: "共通認識" 
+            },
+            { 
+                id: 6, 
+                text: "【コーチング基礎】次の（　　　　　）に入る言葉を記入してください。<br>コーチングを行う上での大前提として、相手との（　　　　　）関係が築かれていることが大切である", 
+                type: 'text', 
+                answer: "信頼" 
+            },
+            { 
+                id: 7, 
+                text: "【コーチング基礎】次の文章内の空白に入る言葉をＡ，Ｂ，Ｃからひとつ選んでください。<br>「コーチングとは『相手の（　　　　　）を引き出し、行動に繋げる』手段である」", 
+                type: 'select', 
+                answer: "A",
+                options: [
+                    { value: "A", text: "Ａ：気づき" },
+                    { value: "B", text: "Ｂ：知識" },
+                    { value: "C", text: "Ｃ：経験" }
+                ]
+            },
+            { 
+                id: 8, 
+                text: "【コーチング基礎】コーチングフロー最初のステップ「アイスブレイク」を説明している文をＡ，Ｂ，Ｃからひとつ選んでください。", 
+                type: 'select', 
+                answer: "C",
+                options: [
+                    { value: "A", text: "Ａ：相手に緊張感を持たせるための課題指摘" },
+                    { value: "B", text: "Ｂ：相手のやる気を引き出すための叱咤激励" },
+                    { value: "C", text: "Ｃ：相手の緊張感をほぐすための和やかな会話" }
+                ]
+            },
+            { 
+                id: 9, 
+                text: "【コーチング基礎】「アクティブリスニング」のうち「はい、いいえ」で答えることの出来ない質問方法をなんと言うでしょうか？Ａ，Ｂ，Ｃからひとつ選んでください。", 
+                type: 'select', 
+                answer: "B",
+                options: [
+                    { value: "A", text: "Ａ：クローズドクエスチョン" },
+                    { value: "B", text: "Ｂ：オープンクエスチョン" },
+                    { value: "C", text: "Ｃ：アクティブクエスチョン" }
+                ]
+            },
+            { 
+                id: 10, 
+                text: "【コーチング基礎】「フィードバック」において「私には、あなたの行動は自分本位のように思える」というような言い方は、なんと言うでしょうか？Ａ，Ｂ，Ｃからひとつ選んでください", 
+                type: 'select', 
+                answer: "A",
+                options: [
+                    { value: "A", text: "Ａ：アイメッセージ" },
+                    { value: "B", text: "Ｂ：ユーメッセージ" },
+                    { value: "C", text: "Ｃ：マイメッセージ" }
+                ]
+            },
+           
+        ];
+
+        function renderQuiz() {
+            const quizForm = document.getElementById('quizForm');
+            quizForm.innerHTML = questions.map(q => {
+                let inputHtml = '';
+                if (q.type === 'text') {
+                    inputHtml = `<input type="text" id="q${q.id}" name="q${q.id}" placeholder="単語または数字を記入" value="">`;
+                } else if (q.type === 'select') {
+                    inputHtml = `<div class="option-group">`;
+                    q.options.forEach(option => {
+                        inputHtml += `
+                            <input type="radio" id="q${q.id}_${option.value}" name="q${q.id}" value="${option.value}">
+                            <label for="q${q.id}_${option.value}">${option.text}</label>
+                        `;
+                    });
+                    inputHtml += `</div>`;
+                }
+
+                return `
+                    <div class="question-block">
+                        <p><strong>問${q.id}:</strong> ${q.text}</p>
+                        ${inputHtml}
+                        <div id="feedback${q.id}" style="font-size: 0.9em; margin-top: 5px; min-height: 20px;"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const printResultDiv = document.getElementById('printResult');
+            
+            // 現在日時の取得とフォーマット
+            const now = new Date();
+            const dateOptions = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false
+            };
+            const formattedDate = now.toLocaleString('ja-JP', dateOptions);
+
+            questions.forEach(q => {
+                const feedbackElement = document.getElementById(`feedback${q.id}`);
+                feedbackElement.innerHTML = ''; 
+
+                let isCorrect = false;
+                let userAnswer = '';
+                let correctAnswer = q.answer;
+
+                if (q.type === 'text') {
+                    const inputElement = document.getElementById(`q${q.id}`);
+                    userAnswer = inputElement.value.trim();
+                    correctAnswer = q.answer.toString().trim();
+                    
+                    inputElement.setAttribute('value', inputElement.value); 
+                    
+                    if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                        isCorrect = true;
+                    }
+                } else if (q.type === 'select') {
+                    const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    if (selected) {
+                        userAnswer = selected.value;
+                        if (userAnswer === q.answer) {
+                            isCorrect = true;
+                        }
+                    }
+                    // 選択式の場合、正解をオプションテキストから取得
+                    const correctOption = q.options.find(opt => opt.value === q.answer);
+                    correctAnswer = correctOption ? correctOption.text : q.answer;
+                }
+
+                if (isCorrect) {
+                    score++;
+                    feedbackElement.innerHTML = `<span style="color: green;">✅ 正解です！</span>`;
+                } else {
+                    let correctDisplay = `正解: "${correctAnswer}"`;
+                    // 問11の場合、正解がダミーのため、解説は省略
+                    if (q.id === 11) {
+                         correctDisplay = "正解: A (最近、運転で気を付けている点は何ですか？)";
+                    }
+                    
+                    feedbackElement.innerHTML = `<span style="color: red;">❌ 不正解です。 (${correctDisplay})</span>`;
+                }
+            });
+
+            const resultsDiv = document.getElementById('results');
+            const printBtn = document.getElementById('printButton');
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = `
+                <p style="margin: 0; font-size: 1.0em; color: #333;">回答日時: ${formattedDate}</p>
+                <p style="margin: 5px 0 0 0; font-size: 1.4em;">🌟 あなたの正解数は <strong>${score} / ${questions.length}</strong> です！</p>
+                <p style="margin: 5px 0 0 0; font-size: 1.1em;">お疲れ様でした！</p>
+            `;
+            
+            printResultDiv.innerHTML = `
+                <p>回答日時: ${formattedDate}</p>
+                <p>正解数: ${score} / ${questions.length}</p>
+                <p>お疲れ様でした！</p>
+            `;
+
+            printBtn.style.display = 'block';
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        renderQuiz();
+    </script>
+
+</body>
+</html>
